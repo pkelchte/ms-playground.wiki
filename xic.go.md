@@ -1,4 +1,4 @@
-```
+```Go
 /*The XIC tool prints mass chromatograms for specific m/z's.
 
   For every m/z given, it prints the peak with highest intensity in interval
