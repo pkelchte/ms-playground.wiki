@@ -1,0 +1,32 @@
+Inside the Go Playground
+12 Dec 2013
+Tags: playground
+
+
+
+* Introduction
+
+* Title of slide or section (must have asterisk)
+
+Some Text
+
+** Subsection
+
+- bullets
+- more bullets
+- a bullet with
+
+*** Sub-subsection
+
+Some More text
+
+  Preformatted text
+  is indented (however you like)
+
+Further Text, including invocations like:
+
+.image image.jpg
+.link http://foo label
+.play doc/demo.go /^func show/,/^}/
+
+Again, more text
