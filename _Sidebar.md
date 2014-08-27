@@ -1,8 +1,9 @@
 * [Wiki Home](Home)
 
 Simple examples:
-
 * [Print a Spectrum](Print-a-Spectrum)
+
+More advanced examples:
 * [Extracted Ion Chromatogram (XIC)](Extracted-Ion-Chromatogram-(XIC))
 * [Peak Stats](Peak-Stats)
 
