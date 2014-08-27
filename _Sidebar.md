@@ -7,4 +7,5 @@ Simple examples:
 * [Peak Stats](Peak-Stats)
 
 Functions that always come back:
+* [Getting spectra out of a file](Getting-spectra-out-of-a-file)
 * [Selecting peaks from a Spectrum](Selecting-peaks-from-a-Spectrum)
