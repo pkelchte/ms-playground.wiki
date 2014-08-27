@@ -1,5 +1,8 @@
+All the code on this page is one program, it is very extensively documented and should serve as a basic introduction to Go and the [unthermo](https://godoc.org/bitbucket.org/proteinspector/ms/unthermo) library.
+For more information on the language, visit the [Go documentation](http://golang.org/doc/effective_go.html) pages.
+
 The printspectrum tool prints out the spectrum (mz and intensity values) of a
-Thermo RAW File
+Thermo RAW File.
 
 Every line of the output is a peak registered by the mass spectrometer
 characterized by an m/z value in Da and an intensity in the mass spectrometer's unit of abundance
@@ -16,6 +19,7 @@ characterized by an m/z value in Da and an intensity in the mass spectrometer's 
 		
 	)
 
+Every Go program with a main function starts with _package main_.
 The _ms_ and _unthermo_ library are imported to read a RAW file. _fmt_ and _log_ packages are for output to stdout and stderr. The _flag_ package is used to set a default RAW file on the playground, and give the user the chance to read out their own files with the -raw flag on command line.
 
 	func main() {
