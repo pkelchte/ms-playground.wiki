@@ -29,7 +29,6 @@ The _ms_ and _unthermo_ library are imported to read a RAW file. _fmt_ and _log_
 
 Scan number and filename are set by command line flags.
 
-		//open RAW file
 		file, err := unthermo.Open(filename)
 		if err != nil {
 			log.Fatal(err)
@@ -38,11 +37,10 @@ Scan number and filename are set by command line flags.
 
 The RAW file is opened by the unthermo library, its handle is saved in variable file. If there is an error opening the file, the error is written to stderr. The defer statement defers closing the file to the end of the program.
 
-		//Print the Spectrum at the supplied scan number
 		printspectrum(file.Scan(scannumber))
-	}
+	} //end main
 
-	//Print m/z and Intensity of every peak in the spectrum
+
 	func printspectrum(scan ms.Scan) {
 		for _, peak := range scan.Spectrum() {
 			fmt.Println(peak.Mz, peak.I)
