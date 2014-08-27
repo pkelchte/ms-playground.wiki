@@ -1,4 +1,5 @@
 http://ms-playground.appspot.com/p/bJk4_yoMAp
+
 	/*The peakstats tool outputs a few data about the peaks of supplied ions:
 	  - Mass, Time at Maximum, Maximal intensity of ions found in the LC/MS map
 	  - Full width at half maximum of this maximal peak
