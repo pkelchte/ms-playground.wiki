@@ -1,9 +1,8 @@
 Here you can find functions that work on a spectrum.
 
-An ms.Spectrum is nothing but a slice of ms.Peaks. ms.Peaks are in turn structs of two floats called Mz and I, m/z and intensity. The following code extracts the first peak and prints it along with its field names:
+An ms.Spectrum is nothing but a slice of ms.Peaks. ms.Peaks are in turn structs of two floats called Mz and I, m/z and intensity. The following code extracts the first peak, "%+v" prints structs with field names:
 
-	var peak ms.Peak
-	peak = spectrum[0]
+	peak := spectrum[0]
 	fmt.Printf("%+v\n", peak)
 outputs: 
 
