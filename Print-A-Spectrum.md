@@ -10,26 +10,33 @@ characterized by an m/z value in Da and an intensity in the mass spectrometer's 
 	import (
 		"bitbucket.org/proteinspector/ms"
 		"bitbucket.org/proteinspector/ms/unthermo"
+		"flag"
 		"fmt"
 		"log"
-		"flag"
+		
 	)
 
-	var scannumber int
-	var filename string
+The _ms_ and _unthermo_ library are imported to read a RAW file. _fmt_ and _log_ packages are for output to stdout and stderr. The _flag_ package is used to set a default RAW file on the playground, and give the user the chance to read out their own files with the -raw flag on command line.
 
 	func main() {
+		var scannumber int
+		var filename string
+
 		//Parse arguments
 		flag.IntVar(&scannumber, "sn", 1, "the scan number")
 		flag.StringVar(&filename, "raw", "small.RAW", "name of the RAW file")
 		flag.Parse()
-		
+
+Scan number and filename are set by command line flags.
+
 		//open RAW file
 		file, err := unthermo.Open(filename)
 		if err != nil {
 			log.Fatal(err)
 		}
 		defer file.Close()
+
+The RAW file is opened by the unthermo library, its handle is saved in variable file. If there is an error opening the file, the error is written to stderr. The defer statement defers closing the file to the end of the program.
 
 		//Print the Spectrum at the supplied scan number
 		printspectrum(file.Scan(scannumber))
@@ -41,3 +48,5 @@ characterized by an m/z value in Da and an intensity in the mass spectrometer's 
 			fmt.Println(peak.Mz, peak.I)
 		}
 	}
+
+An ms.Scan contains a spectrum, which is an array of peaks. For each peak, the m/z and intensity are printed, separated by space.
