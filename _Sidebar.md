@@ -6,6 +6,7 @@ Simple **examples**:
 More advanced examples:
 * [Extracted Ion Chromatogram (XIC)](Extracted-Ion-Chromatogram-(XIC))
 * [Peak Stats](Peak-Stats)
+* [Simplify Labeled Quantification (ITRAQ, TMT)](Simplify-Labeled-Quantification-(ITRAQ,-TMT))
 
 Functions that always come back:
 * [Getting spectra out of a file](Getting-spectra-out-of-a-file)
