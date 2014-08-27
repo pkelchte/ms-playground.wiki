@@ -7,7 +7,7 @@ The following function opens a file and stops the program if something goes wron
 	defer file.Close()
 
 
-This code loops over all scans in file, selects the MS1 scans, extracts the spectra, and wastes them.
+This code loops over all scans in file, selects the MS1 scans, extracts the spectra, then wastes them.
 
 	for i := 1; i <= file.NScans(); i++ {
 		scan := file.Scan(i)
