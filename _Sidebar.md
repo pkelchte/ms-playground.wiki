@@ -1,4 +1,4 @@
-* [Wiki Home](Home)
+## [Wiki Home](Home)
 
 Simple examples:
 * [Print a Spectrum](Print-a-Spectrum)
