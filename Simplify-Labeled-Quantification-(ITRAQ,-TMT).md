@@ -1,3 +1,4 @@
+http://ms-playground.appspot.com/p/J4_EHJlraJ
 The following code extracts MS2 scans in MGF format. However, only CID Scans are outputted --though extended with reporter ion peaks from HCD scans of the same precursor.
 The right reporter ions have to be inserted in the source code. The program below covers iTRAQ 114, 115, 116, and 117.
 
