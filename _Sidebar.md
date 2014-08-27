@@ -1,6 +1,6 @@
 ## [Wiki Home](Home)
 
-Simple examples:
+Simple **examples**:
 * [Print a Spectrum](Print-a-Spectrum)
 
 More advanced examples:
