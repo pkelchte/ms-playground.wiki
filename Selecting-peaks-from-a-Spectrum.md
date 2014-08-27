@@ -1,5 +1,13 @@
 Here you can find functions that work on a spectrum.
 
+An ms.Spectrum is nothing but a slice of ms.Peaks. ms.Peaks are in turn structs of two floats called Mz and I, m/z and intensity. The following code extracts the first peak and prints it along with its field names:
+
+	var peak ms.Peak
+	peak = spectrum[0]
+	fmt.Printf("%+v\n", peak)
+outputs: 
+
+	{Mz:202.60682348271376 I:1938.1174}
 
 **maxPeak** returns the maximally intense peak within the supplied spectrum
 
