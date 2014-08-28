@@ -1,19 +1,27 @@
+Peak intensities from the same ion in different spectra are extracted and printed out.
+
+There are different ways to select peaks or peak intensities of an ion, and thus many ways to create an accurate ion chromatogram. The program below selects the highest intensity within a small spectral window around the ion of interest.
+
+Another strategy would be to sum up all intensities in a certain window. It's also possible to select the peak closest to the ion of interest (but not necessarily the highest). A more elaborate program would include isotope peaks of the same ion to get a more accurate count of the total molecular content of a compound.
+
+http://ms-playground.appspot.com/p/owZKJug4_A
+
 	/*The XIC tool prints mass chromatograms for a specific m/z.
 
 	  For the m/z given, it prints the peak with highest intensity in interval
 	  [mz-tol ppm,mz+tol ppm] for every MS-1 scan.
 
-	  Every line contains the retention time and intensity of a peak
+	  Every line contains the retention time and intensity of a found peak
 
 	  Example:
 		  xic -mz 361.1466 -tol 2.5 -raw rawfile.raw
 
 	  Output:
-		  361.1466 0.003496666666666667 10500.583
-		  361.1466 0.015028333333333333 11793.04
-		  361.1466 0.03391333333333333 10178.598
-		  361.1466 0.05393333333333334 10671.821
-		  361.1466 0.07350833333333334 11572.251
+		  0.003496666666666667 10500.583
+		  0.015028333333333333 11793.04
+		  0.03391333333333333 10178.598
+		  0.05393333333333334 10671.821
+		  0.07350833333333334 11572.251
 	*/
 	package main
 
