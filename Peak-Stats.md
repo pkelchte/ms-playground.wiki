@@ -1,6 +1,6 @@
 Some times, mass spectrometrists are interested if the performance of their machine is still according to expectations. The typical way to monitor this in proteomics is to load peptides of a known protein on the mass spectrometer, and evaluate retention time, intensity, and chromatographic peak width of the resulting ions.
 
-These metrics should stay the same over time, so it is useful to add these numbers to a database to monitor them over time. The following tool outputs the metrics for one raw file.
+These metrics should stay the same over time, so it is useful to add these numbers to a database to monitor them. The following tool outputs the metrics for one raw file.
 
 http://ms-playground.appspot.com/p/9z447Tc-_b
 
