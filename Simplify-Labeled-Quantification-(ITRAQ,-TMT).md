@@ -1,4 +1,4 @@
-http://ms-playground.appspot.com/p/J4_EHJlraJ
+http://ms-playground.appspot.com/p/rGHAN1lXnD
 
 The following code extracts MS2 scans in MGF format. However, only CID Scans are output --extended with reporter ion peaks from HCD scans of the same precursor.
 
@@ -58,9 +58,9 @@ Reporter ions masses have to be inserted in the source code. The program below c
 			case 1:
 				for precursor, nScan := range cidScans {
 					cidSpectrum := nScan.Spectrum()
-					mergeSpectra(cidSpectrum, hcdPeakSpectra[precursor])
+					mergedSpectrum := mergeSpectra(cidSpectrum, hcdPeakSpectra[precursor])
 
-					printMGF(filename, nScan, cidSpectrum)
+					printMGF(filename, nScan, mergedSpectrum)
 
 					delete(cidScans, precursor)
 					delete(hcdPeakSpectra, precursor)
@@ -77,9 +77,10 @@ Reporter ions masses have to be inserted in the source code. The program below c
 	}
 
 	//mergeSpectra merges the right spectrum into the left
-	func mergeSpectra(left ms.Spectrum, right ms.Spectrum) {
-		left = append(left, right...)
+	func mergeSpectra(left ms.Spectrum, right ms.Spectrum) ms.Spectrum {
+		ret := append(left, right...)
 		sort.Sort(left)
+		return ret
 	}
 
 	//printMGF prints the numbered scan with spectrum in MGF format
@@ -88,8 +89,8 @@ Reporter ions masses have to be inserted in the source code. The program below c
 			fmt.Println("BEGIN IONS")
 			fmt.Printf("TITLE=%s_scan=%d\n", filename, nScan.Number)
 			fmt.Printf("RTINSECONDS=%v\n", nScan.Time)
-			fmt.Printf("PEPMASS=%v_1\n", nScan.PrecursorMzs[0]) //TODO: find real precursor intensity
-			fmt.Println("CHARGE=2+ and 3+ and 4+")              //TODO: find real precursor charge
+			fmt.Printf("PEPMASS=%v_0\n", nScan.PrecursorMzs[0])
+			fmt.Println("CHARGE=2+ and 3+ and 4+")
 			for _, peak := range spectrum {
 				fmt.Println(peak.Mz, peak.I)
 			}
