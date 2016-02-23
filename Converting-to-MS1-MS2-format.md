@@ -4,10 +4,13 @@ Execute as: `converter --raw myfile.raw --ms1 myfile.ms1 --ms2 myfile.ms2`
 
 Here, we chose to take the raw peaks for the ms1 spectra and the centroided peaks for the ms2 spectra. This makes sense in our pipeline, where we assign accurate precursor masses to the ms2 spectra using bullseye. However, one can easily adapt this to one's own needs.
 
-```
+If you have any questions about this project, please contact me at `matthew [dot] the [at] scilifelab [dot] se`
+
+```go
 /*
 The converter tool outputs the spectra in ms1/ms2 format
 Compile here: http://ms-playground.appspot.com/
+Author: Matthew The (matthew [dot] the [at] scilifelab [dot] se)
 */
 package main
 
@@ -31,20 +34,29 @@ func main() {
   var fileName string
   var ms1FileName string
   var ms2FileName string
+  var overwrite bool
   flag.StringVar(&fileName, "raw", "small.RAW", "name of the subject RAW file")
   flag.StringVar(&ms1FileName, "ms1", "/tmp/small.ms1", "name of the ms1 output file")
   flag.StringVar(&ms2FileName, "ms2", "/tmp/small.ms2", "name of the ms2 output file")
+  flag.BoolVar(&overwrite, "overwrite", false, "overwrite output files if they exist")
   flag.Parse()
 
   file, err := unthermo.Open(fileName)
   check(err)
   defer file.Close()
   
-  ms1File, err := os.OpenFile(ms1FileName, os.O_RDWR | os.O_CREATE, 0666)
+  var writeFlags int
+  if overwrite {
+    writeFlags = os.O_RDWR | os.O_CREATE
+  } else {
+    writeFlags = os.O_RDWR | os.O_CREATE | os.O_EXCL
+  }
+  
+  ms1File, err := os.OpenFile(ms1FileName, writeFlags, 0666)
   check(err)
   defer ms1File.Close()
   
-  ms2File, err := os.OpenFile(ms2FileName, os.O_RDWR | os.O_CREATE, 0666)
+  ms2File, err := os.OpenFile(ms2FileName, writeFlags, 0666)
   check(err)
   defer ms2File.Close()
   
